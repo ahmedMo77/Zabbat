@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------- build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+publish/
+artifacts/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# ---------------------------------------------------------------- local IDE state
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.sw?
+*.tmp
+*.log
+*.tlog
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+ScaffoldingReadMe.txt
+Generated\ Files/
+
+# ---------------------------------------------------------------- local database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+
+# ---------------------------------------------------------------- secrets and local settings
+.env
+.env.*
+secrets.json
+*.pfx
+*.p12
+*.key
+*.pem
+appsettings.Local.json
+appsettings.*.local.json
+private/
+keys/
+
+# The two web bundles are built by their own projects and copied in at deploy time.
+src/Zabbat.Presentation/wwwroot/app/
+src/Zabbat.Presentation/wwwroot/admin/
+src/Zabbat.Presentation/wwwroot/assets/
+
+# ---------------------------------------------------------------- OS noise
+.DS_Store
+Thumbs.db

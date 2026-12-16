@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------- Flutter / Dart build output
+.dart_tool/
+.packages
+build/
+**/build/
+.pub-cache/
+.pub/
+coverage/
+**/doc/api/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata.bak
+app.*.symbols
+app.*.map.json
+.widget_preview/
+
+# Library packages do not commit a lock file; the app does (mobile/pubspec.lock is tracked).
+packages/*/pubspec.lock
+
+# ---------------------------------------------------------------- local platform state
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/android/captures/
+mobile/android/.cxx/
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+mobile/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+mobile/ios/Flutter/Generated.xcconfig
+mobile/ios/Flutter/flutter_export_environment.sh
+mobile/ios/Flutter/ephemeral/
+mobile/ios/Flutter/App.framework
+mobile/ios/Flutter/Flutter.framework
+mobile/ios/Flutter/flutter_assets/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/ios/xcuserdata/
+**/xcuserdata/
+**/DerivedData/
+
+# ---------------------------------------------------------------- signing keys and secrets
+key.properties
+**/key.properties
+*.jks
+*.keystore
+**/*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+google-services.json
+
+# ---------------------------------------------------------------- IDE and OS noise
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+*.swp

@@ -1,0 +1,258 @@
+/* نفس خط التطبيق: Tajawal. من غيره العربي بيقع على خط احتياطي بيتصرف غلط. */
+@font-face { font-family: 'Tajawal'; src: url('/fonts/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Tajawal'; src: url('/fonts/Tajawal-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Tajawal'; src: url('/fonts/Tajawal-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Tajawal'; src: url('/fonts/Tajawal-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+/*
+  الألوان كلها في توكنات هنا. الوضع النهاري هو الافتراضي دايمًا، والليلي بيشتغل
+  بس لما <html data-theme="dark"> — مش من إعداد النظام. الاختيار بيتحفظ في
+  localStorage وبيتطبق قبل أول رسم عن طريق سكريبت صغير في index.html.
+
+  التوكنات المقصودة:
+  --brand     خلفية زرار/تاب نشط، لازم تحمل نص أبيض (>= 4.5:1)
+  --brand-fg  لون النص واللينكات والأعمدة البيانية فوق السطح
+  --brand-d   الهوفر على خلفية البراند
+  --on-brand  لون الكتابة فوق --brand
+  كل توكن تاني (شارات، نجوم، دونات، واتساب) بقى متعرّف للوضعين بدل ما يكون مكتوب بالرقم في مكانه.
+*/
+:root {
+  color-scheme: light;
+
+  --brand: #b8502c;
+  --brand-d: #9c4522;
+  --brand-fg: #a8451f;
+  --on-brand: #ffffff;
+  --brand-soft: #f7e4da;
+  --accent: #e8a33d;
+  --accent-soft: #fbedd3;
+
+  --ink: #221a15;
+  --ink2: #7a6252;
+  --line: #eadfd2;
+  --bg: #f6efe6;
+  --surface: #fffbf6;
+
+  --warn: #8a5c0a;
+  --bad: #b0302a;
+  --ok: #276a4c;
+  --info: #2c6499;
+
+  --star-on: #c07f00;
+  --star-off: #d9d6d3;
+  --wa-bg: #0f7f43;
+  --wa-bg-h: #0c6b38;
+  --shadow: 0 4px 14px rgba(0, 0, 0, .1);
+  --chart-area: color-mix(in srgb, var(--brand) 16%, transparent);
+  --th-bg: color-mix(in srgb, var(--ink) 5%, var(--surface));
+
+  --donut-1: #c4552f;
+  --donut-2: #e8a33d;
+  --donut-3: #4f86c6;
+  --donut-4: #7a6252;
+  --donut-5: #c0392f;
+}
+
+/*
+  الوضع الليلي: أرضية أرفع شوية، والسطح والحد فاصلين عن بعض بخطوات واضحة
+  (السطح/الأرضية 1.19، الحد/السطح 1.33) عشان الكروت يبان لها حواف، والنص
+  على السطح 12.2:1 بدل 14.5:1 عشان ما يبقاش وهج.
+*/
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --brand: #b8562f;
+  --brand-d: #a44b27;
+  --brand-fg: #e58b62;
+  --on-brand: #ffffff;
+  --brand-soft: #40271b;
+  --accent: #f0b457;
+  --accent-soft: #3a2c18;
+
+  --ink: #e9e4de;
+  --ink2: #a8a29c;
+  --line: #3d3833;
+  --bg: #161412;
+  --surface: #272421;
+
+  --warn: #f0b457;
+  --bad: #f2726f;
+  --ok: #6fcf9d;
+  --info: #7fb3e0;
+
+  --star-on: #f2b53d;
+  --star-off: #57504a;
+  --wa-bg: #0f7f43;
+  --wa-bg-h: #0c6b38;
+  --shadow: 0 4px 14px rgba(0, 0, 0, .55);
+  --chart-area: color-mix(in srgb, var(--brand) 13%, transparent);
+  --th-bg: color-mix(in srgb, var(--ink) 9%, var(--surface));
+
+  --donut-1: #e07a4a;
+  --donut-2: #f0b457;
+  --donut-3: #7fb3e0;
+  --donut-4: #b9a695;
+  --donut-5: #f2726f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Tajawal', 'Segoe UI', Tahoma, system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0 0 12px; }
+a { color: var(--brand-fg); }
+.muted { color: var(--ink2); }
+.pad { padding: 12px; }
+.ltr { direction: ltr; }
+.start { text-align: start; }
+.shell { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+aside { background: var(--surface); border-inline-end: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 20px; position: sticky; top: 0; height: 100vh; }
+aside nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+aside nav a { color: var(--ink2); text-decoration: none; padding: 10px 12px; border-radius: 8px; }
+aside nav a:hover { background: var(--bg); }
+aside nav a.active { background: var(--brand); color: var(--on-brand); }
+.side-foot { display: flex; flex-direction: column; gap: 8px; }
+.logout { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px; cursor: pointer; color: var(--ink2); font: inherit; }
+.theme-btn { display: flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; color: var(--ink2); font: inherit; text-align: start; }
+.theme-btn:hover { background: var(--bg); color: var(--ink); }
+.theme-btn svg { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+main { padding: 28px 32px; min-width: 0; }
+section { margin-bottom: 32px; }
+.page-head { margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand b { display: block; font-size: 20px; line-height: 1.1; letter-spacing: .3px; color: var(--ink); }
+.brand small { color: var(--brand-fg); font-size: 12px; }
+.brand .mark { width: 38px; height: 38px; border-radius: 10px; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+.brand.large .mark { width: 52px; height: 52px; font-size: 30px; }
+.brand.large b { font-size: 28px; }
+.panel { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; min-width: 0; }
+.panel.center { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.big { font-size: 44px; line-height: 1; }
+.form { display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: var(--ink2); }
+input, select, button { font-family: 'Tajawal', system-ui, sans-serif; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--brand-fg); outline-offset: 1px; }
+.form button, .login button[type=submit] { background: var(--brand); color: var(--on-brand); border: 0; cursor: pointer; font-weight: 600; }
+.form button:hover:not(:disabled), .login button[type=submit]:hover { background: var(--brand-d); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { border: 0; background: none; color: var(--brand-fg); padding: 0; cursor: pointer; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+.toolbar h2 { margin: 0; margin-inline-end: auto; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; border-radius: 0; background: none; cursor: pointer; padding: 8px 14px; }
+.seg button.sel { background: var(--brand); color: var(--on-brand); }
+.range { display: flex; gap: 10px; }
+.range label { flex-direction: row; align-items: center; gap: 6px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
+.stat span { color: var(--ink2); font-size: 13px; }
+.stat b { font-size: 26px; line-height: 1.2; }
+.stat small { color: var(--ink2); }
+.stats.today { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .stats.today { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stats.money { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .stats.money { grid-template-columns: 1fr; } }
+.stats.money .stat b { font-size: 30px; }
+.stat.total { border-color: var(--brand); background: var(--brand-soft); }
+.stat.warn { border-color: var(--warn); background: var(--accent-soft); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--line); }
+.chart .axis { fill: var(--ink2); font-size: 11px; }
+.chart .bar { fill: var(--brand-fg); }
+.chart .bar:hover { fill: var(--brand); }
+.chart .line { fill: none; stroke: var(--brand-fg); stroke-width: 2.5; }
+.chart .area { fill: var(--chart-area); }
+.chart .dot { fill: var(--surface); stroke: var(--brand-fg); stroke-width: 2; }
+.donut { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.donut-n { font-size: 26px; font-weight: 700; fill: var(--ink); }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 150px; }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.legend b { margin-inline-start: auto; }
+.hbars { display: flex; flex-direction: column; gap: 10px; }
+.hbar { display: grid; grid-template-columns: 70px 1fr 44px; align-items: center; gap: 10px; }
+.hbar .track { background: var(--bg); border-radius: 6px; height: 12px; overflow: hidden; }
+.hbar .track div { background: var(--brand-fg); height: 100%; border-radius: 6px; }
+.hbar b { text-align: end; }
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; margin-bottom: 16px; }
+.tbl { width: 100%; border-collapse: collapse; }
+.tbl th { background: var(--th-bg); color: var(--ink2); font-weight: 600; font-size: 13px; }
+.tbl th, .tbl td { color: var(--ink); padding: 10px 11px; text-align: start; border-bottom: 1px solid var(--line); white-space: nowrap; font-size: 13.5px; }
+/* الأعمدة الطويلة (المهن) تتلف بدل ما تزق الجدول لبره على الشاشات الأضيق. */
+.tbl td.wrap { white-space: normal; }
+.tbl tr:last-child td { border-bottom: 0; }
+.panel .tbl { margin: 0 -4px; width: calc(100% + 8px); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--bg); color: var(--ink2); }
+.badge.ok { background: color-mix(in srgb, var(--ok) 12%, var(--surface)); color: var(--ok); }
+.badge.info { background: color-mix(in srgb, var(--info) 12%, var(--surface)); color: var(--info); }
+.badge.warn { background: var(--accent-soft); color: var(--warn); }
+.badge.bad { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); color: var(--bad); }
+.stars { letter-spacing: 2px; white-space: nowrap; }
+.stars .on { color: var(--star-on); }
+.stars .off { color: var(--star-off); }
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.review { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.note { margin: 0; font-size: 15px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0; }
+dt { color: var(--ink2); }
+dd { margin: 0; }
+.review-inline { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
+.ok-msg { color: var(--ok); font-weight: 600; }
+.err { color: var(--bad); margin: 0; }
+.login-wrap { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; }
+.login p { margin: 0; }
+@media (max-width: 800px) {
+  .shell { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 10px 14px; }
+  aside nav { flex-direction: row; flex-wrap: wrap; flex-basis: 100%; order: 3; }
+  .side-foot { flex-direction: row; align-items: center; gap: 8px; }
+  main { padding: 18px 14px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .toolbar h2 { flex-basis: 100%; }
+}
+
+a.stat.clickable { text-decoration: none; color: inherit; cursor: pointer; transition: box-shadow .15s, transform .15s; }
+a.stat.clickable:hover { box-shadow: var(--shadow); transform: translateY(-1px); border-color: var(--brand); }
+label.inline { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+label.inline input { width: auto; }
+.secret { background: var(--brand-soft); border: 1px dashed var(--brand); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.secret code { font-size: 20px; letter-spacing: 1px; direction: ltr; text-align: left; background: var(--bg); padding: 8px 12px; border-radius: 8px; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.wide { max-width: none; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.checks label { flex-direction: row; align-items: center; gap: 6px; }
+.checks input { width: auto; }
+@media (max-width: 700px) { .cols2 { grid-template-columns: 1fr; } }
+.tbl .row { flex-wrap: wrap; }
+
+/* زرار إرسال بيانات الفني على واتساب: لينك بشكل زرار أخضر. */
+a.wa { display: inline-flex; align-items: center; gap: 6px; background: var(--wa-bg); color: var(--on-brand); text-decoration: none; font-weight: 700; padding: 9px 14px; border-radius: 8px; }
+a.wa:hover { background: var(--wa-bg-h); }
+.muted.small { font-size: 12.5px; margin: 0; }
+
+
+/* خلاف المبلغ لازم يبان فورًا في قايمة الطلبات */
+.conflict-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bad) 12%, var(--surface));
+  border: 1.5px solid var(--bad);
+  color: var(--bad);
+  text-decoration: none;
+  font-weight: 700;
+}
+.conflict-banner span { font-weight: 600; font-size: 13px; text-decoration: underline; }
+tr.row-conflict td { background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+tr.row-conflict td:first-child { box-shadow: inset 3px 0 0 var(--bad); }
+.tab { background: transparent; color: var(--ink2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.tab.active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
+.row-actions { display: flex; gap: 10px; align-items: center; }
+.bad-msg { color: var(--bad); font-weight: 700; }

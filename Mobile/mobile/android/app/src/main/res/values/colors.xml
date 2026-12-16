@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- خلفية أيقونة التطبيق: كريمي، والحرف طين -->
+    <color name="ic_launcher_background">#FFF7F0</color>
+    <!-- خلفية شاشة البداية: الرمل -->
+    <color name="brand_sand">#F6EFE6</color>
+</resources>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zabbat | لوحة الإدارة</title>
+    <script>
+      // الوضع الافتراضي نهاري. لو المستخدم اختار ليلي قبل كده، بنطبّقه قبل أول رسم
+      // عشان مفيش وميض نهاري في كل تحميل.
+      try {
+        if (localStorage.getItem('zabbat_admin_theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
