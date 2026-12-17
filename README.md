@@ -24,9 +24,9 @@ The product is Arabic and right to left throughout, in the app and in the dashbo
 
 | Folder | What it is | Its own document |
 | --- | --- | --- |
-| `zabbat-backend/` | ASP.NET Core API, database, accounts, email codes, and the static host for both web builds | `zabbat-backend/README.md` |
-| `zabbat-mobile/` | Flutter app for customers and technicians, plus the four shared packages it depends on | `zabbat-mobile/README.md` |
-| `zabbat-admin/` | React dashboard for the team | `zabbat-admin/README.md` |
+| `Backend/` | ASP.NET Core API, database, accounts, email codes, and the static host for both web builds | `Backend/README.md` |
+| `Mobile/` | Flutter app for customers and technicians, plus the four shared packages it depends on | `Mobile/README.md` |
+| `Web/` | React dashboard for the team | `Web/README.md` |
 
 Each folder is self-contained and can be pushed as its own repository. Inside `zabbat-mobile/`,
 `mobile/` and `packages/` are siblings: `mobile/pubspec.yaml` depends on the shared packages by
@@ -48,9 +48,6 @@ relative path.
   settings and the admin account on the first run.
 - **One login.** A JWT bearer token with a role of Customer, Technician or Admin. The same token works
   on the API, the Flutter app and the admin.
-- **No rebuild for a hostname change.** The web build calls `/api/...` on the origin that served it (an
-  empty `API_BASE_URL`), and the admin calls relative paths. Both follow whatever host they are loaded
-  from.
 
 ## The order flow
 
