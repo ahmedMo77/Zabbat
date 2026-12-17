@@ -546,22 +546,6 @@ class RemoteBackend
         return _toRequest(await _get('/api/requests/$requestId'));
       });
 
-  @override
-  Future<Result<ServiceRequest>> quotePrice(String requestId, num quotedAmount, String? note) => _guard(() async {
-        await _post('/api/technician/jobs/$requestId/quote', {'quotedAmount': quotedAmount, 'note': note});
-        return _toRequest(await _get('/api/requests/$requestId'));
-      });
-
-  Future<Result<ServiceRequest>> acceptQuote(String requestId) => _guard(() async {
-        await _post('/api/requests/$requestId/quote/accept', const <String, dynamic>{});
-        return _toRequest(await _get('/api/requests/$requestId'));
-      });
-
-  Future<Result<ServiceRequest>> refuseQuote(String requestId) => _guard(() async {
-        await _post('/api/requests/$requestId/quote/refuse', const <String, dynamic>{});
-        return _toRequest(await _get('/api/requests/$requestId'));
-      });
-
   Future<Result<ServiceRequest>> confirmCollectedAmount(String requestId, num amount) => _guard(() async {
         await _post('/api/requests/$requestId/confirm', {'amount': amount});
         return _toRequest(await _get('/api/requests/$requestId'));

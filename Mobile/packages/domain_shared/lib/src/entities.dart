@@ -313,8 +313,6 @@ class ServiceRequest extends Equatable {
   bool get awaitingCustomerConfirmation => status == RequestStatus.awaitingConfirmation;
 
   /// Waiting for the customer to approve the repair price.
-  bool get awaitingQuoteAnswer => status == RequestStatus.quoted;
-
   @override
   List<Object?> get props => [id, status, quotedAmount, collectedAmount, confirmedAmount, conflictDelta, finalAmount, rating, technicianId, priceDisputed, resolution, closedAt];
 }

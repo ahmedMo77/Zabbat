@@ -23,25 +23,16 @@ public static class DbInitializer
         var configuration = provider.GetRequiredService<IConfiguration>();
         var logger = provider.GetRequiredService<ILoggerFactory>().CreateLogger("Zabbat.DbInitializer");
 
-        // The project has migrations now. Postgres (production) applies them with MigrateAsync.
-        // SQLite (local development) still builds the schema from the model with EnsureCreated, so zabbat.db is created from scratch,
-        // and if the project ever has no migrations this falls back to EnsureCreated as well.
+        // The schema comes from the migrations and nowhere else: they are applied on every start, so a database that
+        // is behind the model catches up before the first request is served.
         try
         {
-            // Postgres with migrations -> MigrateAsync. Otherwise (SQLite, or no migrations) -> EnsureCreated.
-            var isSqlite = (db.Database.ProviderName ?? string.Empty)
-                .Contains("Sqlite", StringComparison.OrdinalIgnoreCase);
-            var hasMigrations = db.Database.GetMigrations().Any();
-
-            if (hasMigrations && !isSqlite)
-                await db.Database.MigrateAsync(ct);
-            else
-                await db.Database.EnsureCreatedAsync(ct);
+            await db.Database.MigrateAsync(ct);
         }
         catch (Exception ex)
         {
             logger.LogCritical(ex,
-                "Could not reach the database ({Provider}). Check ConnectionStrings and Database:Provider in appsettings.json.",
+                "Could not reach the database ({Provider}). Check ConnectionStrings:Postgres in the environment.",
                 db.Database.ProviderName);
             throw;
         }

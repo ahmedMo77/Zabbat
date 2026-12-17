@@ -11,9 +11,6 @@ public record CreateRequestRequest(
 
 public record AssignRequestRequest(Guid TechnicianId, string? Note = null);
 
-/// <summary>The quote the technician sends before the repair.</summary>
-public record QuoteJobRequest(decimal QuotedAmount, string? Note = null);
-
 /// <summary>
 /// The amount the technician collected. <c>collectedAmount</c> is the new name,
 /// and <c>totalAmount</c> is still accepted as the old name for one release.

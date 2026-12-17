@@ -20,44 +20,17 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        // Postgres is the production database and the default. A deployment that forgets to set
-        // Database:Provider still gets Postgres, never a local SQLite file. Local runs and tests say
-        // Database:Provider=Sqlite explicitly.
-        var provider = configuration["Database:Provider"];
+        // One database, one provider: Postgres. The connection string comes from the environment
+        // (ConnectionStrings__Postgres), and a missing one stops the app at startup rather than at the first query.
+        var connectionString = configuration.GetConnectionString("Postgres");
 
-        if (string.IsNullOrWhiteSpace(provider))
-        {
-            provider = "Postgres";
-        }
-
-        var isPostgres = provider.Equals("Postgres", StringComparison.OrdinalIgnoreCase);
-
-        if (!isPostgres && !provider.Equals("Sqlite", StringComparison.OrdinalIgnoreCase))
+        if (string.IsNullOrWhiteSpace(connectionString))
         {
             throw new InvalidOperationException(
-                $"Database:Provider is '{provider}', which this build does not know. Use Postgres or Sqlite.");
+                "ConnectionStrings:Postgres is empty. Set it in the environment (ConnectionStrings__Postgres).");
         }
 
-        services.AddDbContext<AppDbContext>(options =>
-        {
-            if (isPostgres)
-            {
-                var connectionString = configuration.GetConnectionString("Postgres");
-
-                if (string.IsNullOrWhiteSpace(connectionString))
-                {
-                    throw new InvalidOperationException(
-                        "Database:Provider is Postgres but ConnectionStrings:Postgres is empty. " +
-                        "Set it in the environment (ConnectionStrings__Postgres).");
-                }
-
-                options.UseNpgsql(connectionString);
-            }
-            else
-            {
-                options.UseSqlite(configuration.GetConnectionString("Sqlite") ?? "Data Source=zabbat.db");
-            }
-        });
+        services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 
         services.AddScoped<ITradeRepository, TradeRepository>();
         services.AddScoped<ICustomerRepository, CustomerRepository>();

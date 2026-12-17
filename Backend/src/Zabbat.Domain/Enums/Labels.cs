@@ -39,13 +39,3 @@ public static class VisitFeeModeLabels
         _ => mode.ToString()
     };
 }
-
-public static class VisitFeeBasisLabels
-{
-    public static string ToDisplayName(this VisitFeeBasis basis) => basis switch
-    {
-        VisitFeeBasis.Fixed => "مبلغ ثابت",
-        VisitFeeBasis.PerTrade => "لكل صنعة",
-        _ => basis.ToString()
-    };
-}

@@ -14,15 +14,7 @@ public record DashboardTotals(
 
 public record DailyPoint(DateOnly Date, int Requests, int Completed);
 
-public record TopTechnician(
-    Guid TechnicianId,
-    string FullName,
-    int CompletedJobs,
-    decimal Collected,
-    double RatingAverage,
-    int RatingsCount);
-
-/// <summary>The same data as TopTechnician but tied to a trade, so the dashboard can fetch it in one query.</summary>
+/// <summary>The dashboard leaders, tied to a trade so the dashboard can fetch them in one query.</summary>
 public record TopTechnicianByTrade(
     Guid TradeId,
     Guid TechnicianId,

@@ -417,24 +417,6 @@ class MockBackend
       };
 
   @override
-  Future<Result<ServiceRequest>> quotePrice(String id, num quotedAmount, String? note) async {
-    await _delay();
-    return _update(id, (r) => r.copyWith(status: RequestStatus.quoted, quotedAmount: quotedAmount));
-  }
-
-  @override
-  Future<Result<ServiceRequest>> acceptQuote(String id) async {
-    await _delay();
-    return _update(id, (r) => r.copyWith(status: RequestStatus.inProgress));
-  }
-
-  @override
-  Future<Result<ServiceRequest>> refuseQuote(String id) async {
-    await _delay();
-    return _update(id, (r) => r.copyWith(status: RequestStatus.quoteRefused));
-  }
-
-  @override
   Future<Result<ServiceRequest>> confirmCollectedAmount(String id, num amount) async {
     await _delay();
     return _update(id, (r) {

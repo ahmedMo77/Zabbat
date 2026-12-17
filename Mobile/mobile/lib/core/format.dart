@@ -41,8 +41,6 @@ String dayLabel(DateTime d, [DateTime? now]) {
   return '${_days[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
 }
 
-String shortDate(DateTime d) => '${d.day} ${_months[d.month - 1]}';
-
 String dayName(DateTime d) => _days[d.weekday - 1];
 
 String egp(num n) => '${n.round()} جنيه';
@@ -70,14 +68,6 @@ String openJobsLine(int n) {
   if (n == 2) return 'عندك شغلتين مفتوحتين';
   if (n <= 10) return 'عندك $n شغلات مفتوحة';
   return 'عندك $n شغلة مفتوحة';
-}
-
-String todayJobsLine(int n) {
-  if (n <= 0) return 'مفيش شغل مجدول النهارده';
-  if (n == 1) return 'عندك شغلة واحدة النهارده';
-  if (n == 2) return 'عندك شغلتين النهارده';
-  if (n <= 10) return 'عندك $n شغلات النهارده';
-  return 'عندك $n شغلة النهارده';
 }
 
 String ago(DateTime d, [DateTime? now]) {

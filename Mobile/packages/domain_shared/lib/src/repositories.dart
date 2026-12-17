@@ -58,15 +58,6 @@ abstract interface class RequestRepository {
   /// Technician: the customer refused the repair after inspection. The visit fee is collected and the request closes.
   Future<Result<ServiceRequest>> declineRepair(String requestId);
 
-  /// Technician: record the repair price after inspection; the customer approves or refuses.
-  Future<Result<ServiceRequest>> quotePrice(String requestId, num quotedAmount, String? note);
-
-  /// Customer: approve the repair price, and the technician starts the repair.
-  Future<Result<ServiceRequest>> acceptQuote(String requestId);
-
-  /// Customer: refuse the price after inspection. Only the visit fee is collected and the request closes.
-  Future<Result<ServiceRequest>> refuseQuote(String requestId);
-
   /// Customer: confirm the same amount the technician says he collected.
   /// If it differs, the backend turns the request into an admin dispute.
   Future<Result<ServiceRequest>> confirmCollectedAmount(String requestId, num amount);

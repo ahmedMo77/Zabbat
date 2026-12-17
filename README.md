@@ -13,9 +13,6 @@ three sides.
 A customer can keep a list of saved addresses and the technicians he trusts, stored on the server, so
 the next request takes a few taps.
 
-The launch area is New Damietta, New Mansoura and Gamasa; Mansoura city and the districts around it come
-after.
-
 Trades are data, not code. The admin adds, edits and suspends them from the dashboard, so a new trade
 needs no build.
 
@@ -27,7 +24,7 @@ The product is Arabic and right to left throughout, in the app and in the dashbo
 
 | Folder | What it is | Its own document |
 | --- | --- | --- |
-| `zabbat-backend/` | ASP.NET Core API, database, accounts, email codes, the end-to-end suites, and the static host for both web builds | `zabbat-backend/README.md` |
+| `zabbat-backend/` | ASP.NET Core API, database, accounts, email codes, and the static host for both web builds | `zabbat-backend/README.md` |
 | `zabbat-mobile/` | Flutter app for customers and technicians, plus the four shared packages it depends on | `zabbat-mobile/README.md` |
 | `zabbat-admin/` | React dashboard for the team | `zabbat-admin/README.md` |
 
@@ -39,7 +36,7 @@ relative path.
 
 | Part | Stack | What it does | Served at |
 | --- | --- | --- | --- |
-| Backend API | ASP.NET Core (.NET 8), Clean Architecture, EF Core, PostgreSQL in production and SQLite locally | Every rule, the database, authentication, email codes | `/api/` |
+| Backend API | ASP.NET Core (.NET 8), Clean Architecture, EF Core, PostgreSQL | Every rule, the database, authentication, email codes | `/api/` |
 | Mobile app | Flutter, one codebase, two roles | Customer flow and technician flow, chosen after login | `/app/` as a web build |
 | Admin web | React 19 + Vite + TypeScript, plain CSS | Assignment, disputes, technicians, customers, trades, visit fee, ratings, dashboard | `/admin/` |
 
@@ -47,9 +44,8 @@ relative path.
 
 - **One site.** The backend serves the API under `/api/` and both web bundles as static files: the
   customer and technician app under `/app/`, the admin under `/admin/`.
-- **One database.** PostgreSQL in production, SQLite for local development. The provider is two settings
-  lines, with no detection from the connection string. The app creates and migrates the schema on start
-  and seeds roles, trades, settings and the admin account on the first run.
+- **One database.** PostgreSQL. The app applies its migrations on start and seeds roles, trades,
+  settings and the admin account on the first run.
 - **One login.** A JWT bearer token with a role of Customer, Technician or Admin. The same token works
   on the API, the Flutter app and the admin.
 - **No rebuild for a hostname change.** The web build calls `/api/...` on the origin that served it (an
@@ -128,14 +124,6 @@ any row still sitting in one of them to the status that means the same thing tod
 A customer adds one or more contact numbers in the profile, one of them the default, and picks the
 number the technician should call when creating a request.
 
-## What each part needs
-
-| Part | Needs | Detail |
-| --- | --- | --- |
-| Backend | .NET SDK 8 or newer; the ASP.NET Core 8 runtime on the host; PostgreSQL for production (SQLite locally); environment variables for the JWT key, connection string, database provider, the first-run admin and one code-delivery channel. The end-to-end suites also need Python 3.9 or newer (standard library only) and bash | `zabbat-backend/README.md` |
-| Mobile | Flutter 3 with Dart 3; the Android SDK for an APK | `zabbat-mobile/README.md` |
-| Admin | Node 22 and npm 10 | `zabbat-admin/README.md` |
-
 No repository carries a secret: no password, connection string, JWT key or API key. Every real value
 comes from environment variables.
 
@@ -146,35 +134,3 @@ Zabbat is live at `https://zabbat.runasp.net`: the API under `/api/`, the custom
 
 The app ships as that web build, which carries both the customer and the technician flow. The same
 Flutter code also builds an Android APK.
-
-## Deploy shape and build commands
-
-One site that runs ASP.NET and one database. On MonsterASP today: the publish output goes to the site
-root, and the two web bundles go under the folder the site serves as its static root.
-
-| Part | Command | Output | Lands in |
-| --- | --- | --- | --- |
-| Backend | `dotnet publish src/Zabbat.Presentation/Zabbat.Presentation.csproj -c Release -o publish /p:UseAppHost=false` | `publish/`, with `web.config` at its root | the site root |
-| Mobile, web build | `flutter build web --release --base-href /app/ --dart-define=API_BASE_URL=` | `zabbat-mobile/mobile/build/web/` | the `app/` folder under the static root |
-| Mobile, Android | `flutter build apk --release --dart-define=API_BASE_URL=https://<host>` | `zabbat-mobile/mobile/build/app/outputs/flutter-apk/app-release.apk` | the phone |
-| Admin | `npm ci && npm run build` | `zabbat-admin/dist/` | the `admin/` folder under the static root |
-
-- `--base-href /app/` keeps the web assets under `/app/`. An empty `API_BASE_URL` makes the app call
-  `/api/...` on its own origin, and an APK passes the API host instead.
-- The admin builds with `base: '/admin/'` and uses hash routing (`/admin/#/requests`), so a refresh or a
-  deep link needs no server rewrite.
-- The backend deletes `.pdb` files from the publish before zipping, and the zip has the publish contents
-  at its root, not inside a `publish` folder.
-- The database needs an empty database on the server and nothing else: the app migrates on start and
-  seeds the first run. Migrations are only generated by hand when the tables change after real data
-  exists.
-
-## Tests
-
-| Part | Command | What runs |
-| --- | --- | --- |
-| Backend | `cd zabbat-backend/tests/e2e && ./run_all.sh` | Sixteen Python end-to-end suites, 495 checks, each against its own server and scratch SQLite database |
-| Mobile | `flutter test` | The widget and unit suite; `flutter analyze` for the analyzer |
-| Admin | `node e2e/admin_data.test.mjs` and `node e2e/admin_auth.test.mjs` | Two Node scripts against a running backend, with credentials from the environment |
-
-Each project's README has the detail, including what the suites cover.

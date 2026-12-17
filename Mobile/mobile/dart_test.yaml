@@ -1,7 +1,0 @@
-# اختبارات الربط بالباك الحقيقي (test/remote_wiring_test.dart) متعلّمة بـ remote،
-# فبتتخطى افتراضيًا عشان `flutter test` يبقى أخضر من غير ما الباك يبقى شغال.
-# لتشغيلها: شغّل الباك الأول وبعدين
-#   flutter test --run-skipped --tags remote
-tags:
-  remote:
-    skip: "needs the backend running on http://localhost:5080"

@@ -2,10 +2,6 @@ import type { Customer, RequestStatus, Service, ServiceRequest, Settings, Techni
 import { tradeLabel } from '../lib/tradeNames'
 
 /**
-  * The real API layer on Zabbat backend (.NET 8).
-  * The address comes from VITE_API_URL, defaulting to http://localhost:5080.
- */
-/**
  * The admin is served from the same site as the API (under /admin), so calls go out as
  * relative /api/... paths on whatever origin served the page. That keeps a domain change
  * free of rebuilds, and no host is baked into the bundle.

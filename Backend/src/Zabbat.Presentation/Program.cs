@@ -316,7 +316,7 @@ if (dataProtectionWarning is null)
 else
     app.Logger.LogWarning("{Warning}", dataProtectionWarning);
 
-// The backend runs behind a reverse proxy (IIS/MonsterASP, nginx, Cloudflare) in production.
+// The backend runs behind a reverse proxy in production.
 // X-Forwarded-For and X-Forwarded-Proto are trusted only from the proxies listed here. A proxy on the same
 // machine connects over loopback, so loopback stays trusted (the same default ASP.NET ships with); any other
 // proxy has to be named in ForwardedHeaders:KnownProxies (or ForwardedHeaders__KnownProxies__0).

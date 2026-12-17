@@ -7,8 +7,7 @@ import 'theme_controller.dart';
 
 final sl = GetIt.instance;
 
-/// Dependencies are registered here. When the API is ready, swap MockBackend for RemoteRequestRepository
-/// (and add a real AuthRepository implementation in data_shared).
+/// Dependencies are registered here. MockBackend is the offline switch; RemoteBackend is the API one.
 /// The .NET API base address. Change it without touching code:
 /// flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:5080
 const apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://localhost:5080');

@@ -196,8 +196,7 @@ public class ServiceRequestRepository : IServiceRequestRepository
                 Completed = g.Count(r => r.Status == RequestStatus.Completed ||
                                          r.Status == RequestStatus.Closed ||
                                          r.Status == RequestStatus.ResolvedByAdmin),
-                // SQLite cannot sum decimals, so we sum double in the database and cast to decimal afterwards.
-                // These numbers are for display on the dashboard, and Postgres (production) sums numeric exactly anyway.
+                // Summed in the database, not in memory: the dashboard figures are display values.
                 Revenue = g.Sum(r => (r.Status == RequestStatus.Completed ||
                                       r.Status == RequestStatus.Closed ||
                                       r.Status == RequestStatus.ResolvedByAdmin)
